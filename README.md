@@ -83,6 +83,14 @@ Run docker-dd command below in a shell.
 | DVmp      | docker volume inspect -f "{{.Mountpoint}}" \<volume name>                             | Show the directory path stored real data                       |
 | DVid      | docker volume inspect -f "{{.Name}}" \<volume name>                                   | Show a volume name                                             |
 
+## Design Principles
+
+- **Shell function library, not a standalone script**: Files are sourced into the user's shell session (`.bash_profile` / `.bashrc` / `.zshrc`), not executed directly. This is required for interactive `peco` selection to work within the current shell.
+- **peco as the only UI**: Every function that needs a container/image/network/volume ID delegates selection to `peco`. No custom menu system.
+- **Guard before acting**: All interactive functions check `if [ ! -z "$id" ]` after the peco step. If the user cancels selection, the Docker command is skipped.
+- **No build step, no package manager**: The source files are the deliverable. Docker and peco are the only runtime dependencies.
+- **Known naming discrepancy**: Network functions are documented as `DN*` (e.g., `DN`, `DNrm`) but the actual implementations use `DDn*` prefix (e.g., `DDn`, `DDnrm`). See `docs/L0_concept/policy.md` for the full discrepancy table.
+
 ## License
 
 * Docker - The Apache 2.0 Licence

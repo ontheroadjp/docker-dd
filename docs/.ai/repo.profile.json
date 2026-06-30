@@ -1,0 +1,12 @@
+{
+  "repo_id": "ontheroadjp/docker-dd",
+  "package_manager": "unknown",
+  "doc_roots": ["docs"],
+  "commands": {
+    "source_all": "source /path/to/docker-dd-common.fnc && source /path/to/docker-dd-network.fnc && source /path/to/docker-dd-volume.fnc"
+  },
+  "primary_docs": {
+    "investigation": "docs/L3_implementation/specification_summary.md",
+    "structure": "docs/L1_project/repository_structure.md"
+  }
+}
