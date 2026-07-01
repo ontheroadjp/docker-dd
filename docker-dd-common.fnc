@@ -137,14 +137,14 @@ function DDpsa() {
    docker ps -a | tail -n +2
 }
 function DDstart() {
-    id=$(docker ps -a | grep "Exited \([0-9]*\)" | peco | cut -d" " -f1)
+    id=$(docker ps -a | grep "Exited \([0-9]*\)" | fzf | cut -d" " -f1)
     if [ ! -z "$id" ] ; then
         echo 'docker start'
         docker start ${id}
     fi
 }
 function DDstop() {
-    id=$(docker ps | tail -n +2 | peco | cut -d" " -f1)
+    id=$(docker ps | tail -n +2 | fzf | cut -d" " -f1)
     if [ ! -z "$id" ] ; then
         echo 'docker stop'
         docker stop ${id}
@@ -155,7 +155,7 @@ function DDstopa() {
     docker stop $(docker ps -a -q)
 }
 function DDrm() {
-    id=$(docker ps -a | grep "Created \| Dead \| Exited \([0-9]*\)" | peco | cut -d" " -f1)
+    id=$(docker ps -a | grep "Created \| Dead \| Exited \([0-9]*\)" | fzf | cut -d" " -f1)
     if [ ! -z "$id" ] ; then
         echo 'docker rm'
         docker rm $1 ${id}
@@ -177,7 +177,7 @@ function DDrma() {
     }
 }
 function DDdown() {
-    id=$(docker ps | tail -n +2 | peco | cut -d" " -f1)
+    id=$(docker ps | tail -n +2 | fzf | cut -d" " -f1)
     if [ ! -z "$id" ] ; then
         echo 'docker stop'
         docker stop ${id}
@@ -186,14 +186,14 @@ function DDdown() {
     fi
 }
 function DDkill() {
-    id=$(docker ps -a | grep "Dead \| Restarting" | peco | cut -d" " -f1)
+    id=$(docker ps -a | grep "Dead \| Restarting" | fzf | cut -d" " -f1)
     if [ ! -z "$id" ] ; then
         echo 'docker rm'
         docker rm -f ${id}
     fi
 }
 function DDid() {
-    id=$(docker ps | tail -n +2 | peco | cut -d" " -f1)
+    id=$(docker ps | tail -n +2 | fzf | cut -d" " -f1)
     if [ ! -z "$id" ] ; then
         echo ${id}
     fi
@@ -203,7 +203,7 @@ function DDid() {
 # for image controll
 #-------------------------------------------------
 function DDrmi() {
-    id=$(docker images | tail -n +2 | peco | awk '{print $3}')
+    id=$(docker images | tail -n +2 | fzf | awk '{print $3}')
     if [ ! -z "$id" ] ; then
         echo 'docker rmi'
         docker rmi $1 ${id}
@@ -218,7 +218,7 @@ function DDnone() {
     docker rmi $(docker images | awk '/^<none>/ { print $3 }')
 }
 function DDidi() {
-    id=$(docker images | tail -n +2 | peco | awk '{ print $3 }')
+    id=$(docker images | tail -n +2 | fzf | awk '{ print $3 }')
     if [ ! -z "$id" ] ; then
         echo ${id}
     fi
@@ -286,19 +286,19 @@ function DDtop() {
     fi
 }
 function DDlogs() {
-    id=$(docker ps -a | tail -n +2 | peco | cut -d" " -f1)
+    id=$(docker ps -a | tail -n +2 | fzf | cut -d" " -f1)
     if [ ! -z "$id" ] ; then
         docker logs $1 ${id}
     fi
 }
 function DDhistory() {
-    id=$(docker images | tail -n +2 | peco | cut -d" " -f1)
+    id=$(docker images | tail -n +2 | fzf | cut -d" " -f1)
     if [ ! -z "$id" ] ; then
         docker history ${id}
     fi
 }
 function DDinspect() {
-    id=$(docker ps -a | tail -n +2 | peco | cut -d" " -f1)
+    id=$(docker ps -a | tail -n +2 | fzf | cut -d" " -f1)
     if [ ! -z "$id" ] ; then
         docker inspect ${id} | less
     fi
