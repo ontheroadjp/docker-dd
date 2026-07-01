@@ -9,7 +9,7 @@ function DDn() {
 }
 
 function DDnid() {
-    id=$(docker network ls| tail -n +2 | peco | awk '{print $1}')
+    id=$(docker network ls| tail -n +2 | fzf | awk '{print $1}')
     if [ ! -z "$id" ] ; then
         echo ${id}
     fi

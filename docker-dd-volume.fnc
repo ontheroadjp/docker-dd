@@ -9,7 +9,7 @@ function DV() {
 }
 
 function DVid() {
-    id=$(docker volume ls | tail -n +2 | peco | awk '{print $2}')
+    id=$(docker volume ls | tail -n +2 | fzf | awk '{print $2}')
     if [ ! -z "$id" ] ; then
         echo ${id} 
     fi

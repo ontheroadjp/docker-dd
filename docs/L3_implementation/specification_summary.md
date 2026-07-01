@@ -16,14 +16,14 @@ Every interactive function follows this pattern:
 
 ```sh
 function DDxxx() {
-    id=$(DDid)                    # or DDidi / DDnid / DVid — calls peco
-    if [ ! -z "$id" ] ; then     # guard: skip if user cancelled peco
+    id=$(DDid)                    # or DDidi / DDnid / DVid — calls fzf
+    if [ ! -z "$id" ] ; then     # guard: skip if user cancelled fzf
         docker <command> ${id}
     fi
 }
 ```
 
-The ID-selection functions call `peco` on `docker ps` / `docker images` / etc. output. If the user cancels (Ctrl-C or Esc in peco), `$id` is empty and the outer function does nothing. Source: `docker-dd-common.fnc:139-145`.
+The ID-selection functions call `fzf` on `docker ps` / `docker images` / etc. output. If the user cancels (Ctrl-C or Esc in fzf), `$id` is empty and the outer function does nothing. Source: `docker-dd-common.fnc:139-145`.
 
 ## ID Selector Functions
 
@@ -36,7 +36,7 @@ These return a single ID/name and are called by action functions:
 | `DDnid` | `docker network ls` | Network ID | `network.fnc:11` |
 | `DVid` | `docker volume ls` | Volume name | `volume.fnc:11` |
 
-## Display Functions (no peco)
+## Display Functions (no fzf)
 
 These run unconditionally and format output with ANSI colors:
 
@@ -45,12 +45,12 @@ These run unconditionally and format output with ANSI colors:
 - `DDi` (`common.fnc:123`) — Raw `docker images` output.
 - `DDps` (`common.fnc:131`) — Raw `docker ps` output.
 - `DDpsa` (`common.fnc:135`) — Raw `docker ps -a` output.
-- `DDstopa` (`common.fnc:153`) — Stops ALL running containers (no peco, no guard).
-- `DDrma` (`common.fnc:164`) — Removes all stopped/paused/exited/dead containers (no peco).
-- `DDrmia` (`common.fnc:212`) — Removes ALL images (no peco, destructive).
+- `DDstopa` (`common.fnc:153`) — Stops ALL running containers (no fzf, no guard).
+- `DDrma` (`common.fnc:164`) — Removes all stopped/paused/exited/dead containers (no fzf).
+- `DDrmia` (`common.fnc:212`) — Removes ALL images (no fzf, destructive).
 - `DDnone` (`common.fnc:216`) — Removes only `<none>` tagged images.
 - `DV` (`volume.fnc:7`) — Raw `docker volume ls`.
-- `DVrma` (`volume.fnc:24`) — Removes ALL volumes (no peco, destructive).
+- `DVrma` (`volume.fnc:24`) — Removes ALL volumes (no fzf, destructive).
 - `DDn` (`network.fnc:7`) — Raw `docker network ls`.
 
 ## Special Behaviors
@@ -66,7 +66,7 @@ This handles containers in custom networks where the default IPAddress field is 
 Calls `DDip` to get the selected container's IP, then runs `phpmyadmin/phpmyadmin` image with `PMA_HOST` set to that IP on port 8080.
 
 ### DDrm (`common.fnc:157`)
-Filters `docker ps -a` for `Created`, `Dead`, or `Exited` status before showing peco — prevents accidentally removing running containers.
+Filters `docker ps -a` for `Created`, `Dead`, or `Exited` status before showing fzf — prevents accidentally removing running containers.
 
 ### DDkill (`common.fnc:188`)
 Filters for `Dead` or `Restarting` status, then force-removes with `docker rm -f`. Not shown in help text or README (undocumented function).

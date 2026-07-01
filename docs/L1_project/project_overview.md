@@ -2,7 +2,7 @@
 
 ## Purpose
 
-docker-dd is a shell function library that wraps Docker CLI commands with interactive container/image/volume/network selection via [peco](https://github.com/peco/peco). It eliminates the need to manually copy-paste IDs before running Docker operations.
+docker-dd is a shell function library that wraps Docker CLI commands with interactive container/image/volume/network selection via [fzf](https://github.com/junegunn/fzf). It eliminates the need to manually copy-paste IDs before running Docker operations.
 
 Source: `README.md:1-8`, `docker-dd-common.fnc:6-59` (help text).
 
@@ -12,7 +12,7 @@ Source: `README.md:1-8`, `docker-dd-common.fnc:6-59` (help text).
 |---|---|---|
 | Language | POSIX sh (sourced as bash/zsh functions) | `docker-dd-common.fnc:1`, `docker-dd-network.fnc:1`, `docker-dd-volume.fnc:1` |
 | Package manager | None | No manifest file in repo |
-| Runtime dependencies | Docker, peco | `README.md:12-13` |
+| Runtime dependencies | Docker, fzf | `README.md:12-13` |
 | CI/CD | None | No `.github/` directory |
 | Tests | None | No test files in repo |
 
