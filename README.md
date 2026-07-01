@@ -11,7 +11,7 @@ You will be able to execute a lot of complex docker command in the simple comman
 ## Requirements
 
 * [Docker](http://www.docker.com/)
-* [peco](https://github.com/peco/peco)
+* [fzf](https://github.com/junegunn/fzf)
 
 ## Getting started
 
@@ -85,13 +85,13 @@ Run docker-dd command below in a shell.
 
 ## Design Principles
 
-- **Shell function library, not a standalone script**: Files are sourced into the user's shell session (`.bash_profile` / `.bashrc` / `.zshrc`), not executed directly. This is required for interactive `peco` selection to work within the current shell.
-- **peco as the only UI**: Every function that needs a container/image/network/volume ID delegates selection to `peco`. No custom menu system.
-- **Guard before acting**: All interactive functions check `if [ ! -z "$id" ]` after the peco step. If the user cancels selection, the Docker command is skipped.
-- **No build step, no package manager**: The source files are the deliverable. Docker and peco are the only runtime dependencies.
+- **Shell function library, not a standalone script**: Files are sourced into the user's shell session (`.bash_profile` / `.bashrc` / `.zshrc`), not executed directly. This is required for interactive `fzf` selection to work within the current shell.
+- **fzf as the only UI**: Every function that needs a container/image/network/volume ID delegates selection to `fzf`. No custom menu system.
+- **Guard before acting**: All interactive functions check `if [ ! -z "$id" ]` after the fzf step. If the user cancels selection, the Docker command is skipped.
+- **No build step, no package manager**: The source files are the deliverable. Docker and fzf are the only runtime dependencies.
 - **Known naming discrepancy**: Network functions are documented as `DN*` (e.g., `DN`, `DNrm`) but the actual implementations use `DDn*` prefix (e.g., `DDn`, `DDnrm`). See `docs/L0_concept/policy.md` for the full discrepancy table.
 
 ## License
 
 * Docker - The Apache 2.0 Licence
-* peco - The MIT Licence
+* fzf - The MIT Licence

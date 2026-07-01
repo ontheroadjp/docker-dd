@@ -38,3 +38,8 @@ Help text in `docker-dd-common.fnc` documents these functions as `DN*` (e.g., `D
 ## Runtime Dependency
 
 Requires `fzf` installed in `$PATH` for `DDnid` (and all functions that delegate to it). Without it, selection returns empty and the Docker command is silently skipped.
+
+## 変更履歴（git log より自動生成）
+
+- cc76934 feat(#2): replace peco with fzf as interactive selector
+- 0e49638 initial

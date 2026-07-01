@@ -93,3 +93,8 @@ Declares `#!/bin/sh` but uses `function` keyword syntax — requires bash or zsh
 ## Runtime Dependency
 
 Requires `fzf` to be installed and available in `$PATH` for all interactive selection functions. Without it, fzf produces no output and the Docker command is silently skipped by the guard.
+
+## 変更履歴（git log より自動生成）
+
+- cc76934 feat(#2): replace peco with fzf as interactive selector
+- 0e49638 initial

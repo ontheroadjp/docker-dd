@@ -37,3 +37,8 @@ Bypasses fzf entirely: `docker volume rm $(docker volume ls -q)`. Destructive �
 ## Runtime Dependency
 
 Requires `fzf` installed in `$PATH` for `DVid` (and all functions that delegate to it). Without it, selection returns empty and the Docker command is silently skipped.
+
+## 変更履歴（git log より自動生成）
+
+- cc76934 feat(#2): replace peco with fzf as interactive selector
+- 0e49638 initial

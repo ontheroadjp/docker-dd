@@ -24,9 +24,9 @@ Source: `README.md:17-32`.
 | Requirement | Purpose |
 |---|---|
 | Docker | The underlying engine all DD* functions call |
-| peco | Interactive fuzzy selector used in every interactive function |
+| fzf | Interactive fuzzy selector used in every interactive function |
 
-Without `peco`, any function that requires ID selection will silently skip execution (the `peco` pipe returns empty, guarded by `if [ ! -z "$id" ]`).
+Without `fzf`, any function that requires ID selection will silently skip execution (the `fzf` pipe returns empty, guarded by `if [ ! -z "$id" ]`).
 
 ## Development Workflow
 
@@ -41,7 +41,7 @@ There is no build, compile, or test command. The development workflow is:
 Because there are no automated tests, verification is manual:
 - Start a Docker container (`docker run -d nginx` etc.)
 - Source the modified `.fnc` file
-- Run the affected function and confirm the peco picker appears and the correct Docker command is executed
+- Run the affected function and confirm the fzf picker appears and the correct Docker command is executed
 
 ## No CI/CD
 
