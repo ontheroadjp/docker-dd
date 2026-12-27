@@ -5,7 +5,7 @@ This is the single source of truth for AI agents working in this repository.
 
 ## Project Summary
 
-docker-dd is a three-file shell function library (`*.fnc`) that wraps Docker CLI commands with interactive container/image/network/volume selection via peco. Users source the files into their shell profile. There is no build step, no package manager, and no CI/CD.
+docker-dd is a three-file shell function library (`*.fnc`) that wraps Docker CLI commands with interactive container/image/network/volume selection via peco. Users source the files into their shell profile. There is no build step or package manager. GitHub Actions runs `.github/workflows/ci-gate.yml` on pull requests. The gate passes with zero registered jobs. Verify product behavior locally.
 
 ## Custom / Command の使い分け（AI向けルール）
 
