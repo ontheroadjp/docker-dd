@@ -2,7 +2,7 @@
 
 ## Overview
 
-Because this project has no automated tests or CI, consistency must be checked manually. This document defines the key areas where divergence can occur.
+Because the PR gate has no registered test jobs, consistency must be checked manually. This document defines the key areas where divergence can occur.
 
 ## 1. Help text vs. implemented functions
 

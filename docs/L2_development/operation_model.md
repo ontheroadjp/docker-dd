@@ -43,6 +43,6 @@ Because there are no automated tests, verification is manual:
 - Source the modified `.fnc` file
 - Run the affected function and confirm the fzf picker appears and the correct Docker command is executed
 
-## No CI/CD
+## Pull request gate
 
-There are no GitHub Actions workflows or any other CI configuration in this repository.
+GitHub Actions runs `.github/workflows/ci-gate.yml` on pull requests. The gate passes with zero registered jobs. Verify product behavior locally.

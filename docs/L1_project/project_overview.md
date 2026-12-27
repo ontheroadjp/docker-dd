@@ -13,7 +13,7 @@ Source: `README.md:1-8`, `docker-dd-common.fnc:6-59` (help text).
 | Language | POSIX sh (sourced as bash/zsh functions) | `docker-dd-common.fnc:1`, `docker-dd-network.fnc:1`, `docker-dd-volume.fnc:1` |
 | Package manager | None | No manifest file in repo |
 | Runtime dependencies | Docker, fzf | `README.md:12-13` |
-| CI/CD | None | No `.github/` directory |
+| CI/CD | PR gate with zero registered jobs | `.github/workflows/ci-gate.yml` |
 | Tests | None | No test files in repo |
 
 ## Source Files
